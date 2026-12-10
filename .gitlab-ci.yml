@@ -33,7 +33,7 @@ stages: [mirror, checks, metrics]
 mirror:
   stage: mirror
   image:
-    name: alpine/git:v2.54.1@sha256:27279f417b0d0f6267fe22468fb12ecc2dd84783e6b44a6642d1c31f61e174b7
+    name: alpine/git:v2.56.1@sha256:e4b3f90659bd0bb4f68a3ebbefe976ec5d7b65e9299ec7f11448ecb876b719ec
     entrypoint: [""]
   rules:
     - if: $CI_PIPELINE_SOURCE == "schedule" && $MIRROR_TOKEN
@@ -61,7 +61,7 @@ checks:
   extends: .checks
   stage: checks
   needs: []
-  image: python:3.15.2-trixie@sha256:b856c51ddffa0dfb3a25c7351abd0218857495922cf37352959b17ee03c0c938
+  image: python:3.15.2-trixie@sha256:9cc0e46d7d90c646f7bf5083c955ca4d7f844ce747aee9fa1784f9d99b8881b4
   variables:
     PIP_DISABLE_PIP_VERSION_CHECK: "1"
   script:
