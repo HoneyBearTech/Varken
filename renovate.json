@@ -19,7 +19,7 @@
     ]
   },
   "schedule": [
-    "before 6am on monday"
+    "* * * * 1"
   ],
   "timezone": "America/Chicago",
   "labels": [
