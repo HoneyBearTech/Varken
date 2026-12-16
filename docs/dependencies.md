@@ -50,7 +50,8 @@ it from MaxMind with its own license key, under MaxMind's GeoLite2 license.
 - **Renovate** ([`renovate.json`](../renovate.json)) checks Docker Compose, Dockerfiles, GitLab CI images,
   GitHub Actions and all root Python requirements inputs and hash-pinned outputs, including fuzz dependencies.
   Custom regex managers track Varken's image tags in `.env.example`, the interpolated Compose fallback and
-  `varken.xml`. Updates run on Mondays before 6am in America/Chicago. Minor and patch updates are grouped;
+  `varken.xml`. Updates run all day on Mondays in America/Chicago (Renovate runs only every few hours, so a shorter
+  window can pass without a run). Minor and patch updates are grouped;
   major updates use separate pull requests. **Renovate merges them itself** (squash, majors included) once
   every required check has passed, "Checks + tests" among them; it does not use GitHub's auto-merge, so it
   merges on its next run. A new version waits three days after its release (`minimumReleaseAge`) before it is
