@@ -61,7 +61,7 @@ checks:
   extends: .checks
   stage: checks
   needs: []
-  image: python:3.15.2-trixie@sha256:9cc0e46d7d90c646f7bf5083c955ca4d7f844ce747aee9fa1784f9d99b8881b4
+  image: python:3.15.3-trixie@sha256:4150102bd245c4ac13cad52d3ab4f6e9ecfc725283a6b3775fcb00a6934fdeeb
   variables:
     PIP_DISABLE_PIP_VERSION_CHECK: "1"
   script:
@@ -83,7 +83,7 @@ promtool:
   stage: metrics
   needs: [checks]
   image:
-    name: prom/prometheus:v3.16.0@sha256:e04987641b57704f408e31f6373ba4138ecf27cb4a165d24aabb6c38fddd0f06
+    name: prom/prometheus:v3.17.0@sha256:a6f2ddb4d32d78318cb4b13444db5bc15121785be19b74599ae1067a9a20761c
     entrypoint: [""]
   script:
     - promtool check metrics < metrics.txt
@@ -93,7 +93,7 @@ compose-config:
   extends: .checks
   stage: checks
   needs: []
-  image: docker:29.10.0-cli@sha256:34507eb5069d8be82c95dd3b6987d4250fd5fee49b82e2509b7d7a7030740d6d
+  image: docker:29.10.1-cli@sha256:960ff7847fdf81be967b26b92fb38d89a2c887452d9c4e235e82b39737183967
   script:
     - cp .env.example .env
     - docker compose config --quiet
