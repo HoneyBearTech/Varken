@@ -1,5 +1,5 @@
 # Base image pinned by version and multi-arch digest; Renovate proposes updates to both.
-FROM python:3.15.3-slim@sha256:614f36057c9e5cc2d5e0f537d9e6986170e27bc010d05aefe969ab3e11da9f5f
+FROM python:3.15.3-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 
 # Set by the release workflow from the tag; a local build reports 0.0.0.
 ARG VERSION=0.0.0
